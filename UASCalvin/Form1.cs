@@ -4,7 +4,8 @@ using System.Drawing.Text;
 using System.Windows.Forms;
 
 private NpgsqlConnection conn;
-string connstring = "Host=localhost; Port=5432"; + "Username=postgres;Password=calvin;Database=UASCalvin";
+string connstring = "Host=localhost; Port=5432;" +
+    "Username=postgres;Password=calvin;Database=UASCalvin";
 public DataTable dt;
 public static NpgsqlCommand cmd;
 private string sql = null;
@@ -83,7 +84,16 @@ namespace UASCalvin
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                conn.Open();
+                sql = @ "select * from st_insert (:_name, :_project, :_contract, " +
+                    ":_feature, :_bug)";
+                cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("_name", textBox1.Text);
+                cmd.Parameters.AddWithValue("_name", textBox1.Text);
+                cmd.Parameters.AddWithValue("_name", textBox1.Text);
+            }
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -92,8 +102,15 @@ namespace UASCalvin
             {
                 r = dgvData.Rows[e.RowIndex];
                 textBox1.Text = r.cells["_name"].Value.ToString();
-                
+                textBox2.Text = r.cells[]"_feature"].Value.ToString();
+
+
             }
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

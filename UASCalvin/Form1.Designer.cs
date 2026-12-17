@@ -49,6 +49,8 @@ namespace UASCalvin
             button3 = new Button();
             dataGridView1 = new DataGridView();
             button4 = new Button();
+            comboBox1 = new ComboBox();
+            comboBox2 = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -165,6 +167,7 @@ namespace UASCalvin
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(182, 39);
             textBox2.TabIndex = 12;
+            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // label7
             // 
@@ -269,11 +272,29 @@ namespace UASCalvin
             button4.UseVisualStyleBackColor = true;
             button4.Click += button4_Click;
             // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(281, 372);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(242, 40);
+            comboBox1.TabIndex = 22;
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(281, 460);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(242, 40);
+            comboBox2.TabIndex = 23;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1486, 960);
+            Controls.Add(comboBox2);
+            Controls.Add(comboBox1);
             Controls.Add(button4);
             Controls.Add(dataGridView1);
             Controls.Add(button3);
@@ -328,5 +349,7 @@ namespace UASCalvin
         private Button button3;
         private DataGridView dataGridView1;
         private Button button4;
+        private ComboBox comboBox1;
+        private ComboBox comboBox2;
     }
 }
