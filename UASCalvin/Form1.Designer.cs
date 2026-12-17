@@ -115,6 +115,7 @@ namespace UASCalvin
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(182, 39);
             textBox1.TabIndex = 5;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // label4
             // 
@@ -187,6 +188,7 @@ namespace UASCalvin
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(182, 39);
             textBox3.TabIndex = 14;
+            textBox3.TextChanged += textBox3_TextChanged;
             // 
             // label8
             // 
@@ -279,6 +281,7 @@ namespace UASCalvin
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(242, 40);
             comboBox1.TabIndex = 22;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // comboBox2
             // 
@@ -287,6 +290,7 @@ namespace UASCalvin
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(242, 40);
             comboBox2.TabIndex = 23;
+            comboBox2.SelectedIndexChanged += comboBox2_SelectedIndexChanged;
             // 
             // Form1
             // 

@@ -56,7 +56,9 @@ namespace UASCalvin
 
         private void button2_Click(object sender, EventArgs e)
         {
-
+            {  if (r == null) $
+                        MessageBox.Show("Mohon Pilih Baris data")
+                    }
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -91,8 +93,27 @@ namespace UASCalvin
                     ":_feature, :_bug)";
                 cmd = new NpgsqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("_name", textBox1.Text);
-                cmd.Parameters.AddWithValue("_name", textBox1.Text);
-                cmd.Parameters.AddWithValue("_name", textBox1.Text);
+                cmd.Parameters.AddWithValue("_project", comboBox1.Text);
+                cmd.Parameters.AddWithValue("_contract", comboBox2.Text);
+                cmd.Parameters.AddWithValue("_feature", textBox2.Text);
+                cmd.Parameters.AddWithValue("_bug", textBox3.Text);
+
+                int res = (int)ProcessCmdKey().ExecuteScalar();
+                conn.Close();
+
+                if (res == 1)
+                {
+                    MessageBox.Show("Data berhasil diinputkan", "Well Done", MessageBox.Buttons.OK,
+                        MessageBoxIcon.Information);
+                    button4.PerformClick();
+                    textBox1.Text = textBox2.Text = comboBox1.Text = comboBox2.Text
+                        = textBox3.Text = null;
+
+                }
+            } catch (Exception ex) {
+                MessageBox.Show("Error:" + ex.Message, "Insert Failed",
+                    Message.BoxButtons.OK, MessageBoxIcon.Error);
+                conn.Close();
             }
         }
 
@@ -102,13 +123,34 @@ namespace UASCalvin
             {
                 r = dgvData.Rows[e.RowIndex];
                 textBox1.Text = r.cells["_name"].Value.ToString();
-                textBox2.Text = r.cells[]"_feature"].Value.ToString();
+                textBox2.Text = r.cells["_feature"].Value.ToString();
+                comboBox1.Text = r.cells["_project"].Value.ToString();
 
 
             }
         }
 
         private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
         }
