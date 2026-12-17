@@ -4,7 +4,7 @@ using System.Drawing.Text;
 using System.Windows.Forms;
 
 private NpgsqlConnection conn;
-string connstring = "Host = localhost; Port = 5432"; + "Username = postgres; Password = calvin; Database = UASCalvin ";
+string connstring = "Host=localhost; Port=5432"; + "Username=postgres;Password=calvin;Database=UASCalvin";
 public DataTable dt;
 public static NpgsqlCommand cmd;
 private string sql = null;
@@ -56,6 +56,44 @@ namespace UASCalvin
         private void button2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                conn.Open();
+                dgvData.DataSource = null;
+                sql = "Select * from st_select()";
+                cmd = new NpgsqlCommand(sql, conn);
+                dt = new DataTable();
+                NpgsqlDataReader rd = cmd.ExecuteReader();
+                dt.Load(rd);
+                conn.Close();
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error:" + ex.Message, "FAIL!",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                conn.Close();
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                r = dgvData.Rows[e.RowIndex];
+                textBox1.Text = r.cells["_name"].Value.ToString();
+                
+            }
         }
     }
 }

@@ -227,6 +227,7 @@ namespace UASCalvin
             button1.TabIndex = 17;
             button1.Text = "INSERT";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
@@ -255,6 +256,7 @@ namespace UASCalvin
             dataGridView1.RowHeadersWidth = 82;
             dataGridView1.Size = new Size(708, 420);
             dataGridView1.TabIndex = 20;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // button4
             // 
@@ -265,6 +267,7 @@ namespace UASCalvin
             button4.TabIndex = 21;
             button4.Text = "LOAD";
             button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // Form1
             // 
